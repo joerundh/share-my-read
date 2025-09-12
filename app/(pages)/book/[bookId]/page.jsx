@@ -48,7 +48,7 @@ export default function Page() {
             const obj = await res.json();
             return obj.count;
         },
-        enabled: !!params.bookId && isLoaded && isSignedIn
+        enabled: !!params.bookId
     });
 
     const { data: ratingData, isLoading: ratingIsLoading, error: ratingError, refetch: refetchRating } = useQuery({
@@ -65,7 +65,7 @@ export default function Page() {
             const obj = await res.json();
             return obj.rating;
         },
-        enabled: !!params.bookId && isLoaded && isSignedIn
+        enabled: !!params.bookId
     });
 
     if (!params.bookId) {
@@ -107,7 +107,7 @@ export default function Page() {
                     <div className={"flex flex-col justify-between gap-5"}>
                         <h3 className={"text-lg font-bold"}>Reviews</h3>
                         {
-                            isSignedIn ?
+                            isLoaded && isSignedIn ?
                                 <ReviewsPanel bookId={bookObject.id} clientId={clientId} isAdmin={isAdmin} refetcher={refetchNumbers} />
                             :
                                 <p>Log in or sign up to read and add reviews.</p>
