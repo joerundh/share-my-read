@@ -38,9 +38,9 @@ export default async function RootLayout({ children }) {
               </nav>
             </header>
             <div className={"w-full h-40 bg-[rgba(0,0,0,0.4)] flex flex-col justify-center"}>
-              <h1 className={`w-[90%] mx-auto ${monteCarlo.className} text-white text-4xl drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]`}>Share my Read</h1>
+              <h1 className={`w-[90%] mx-auto ${monteCarlo.className} text-white text-4xl drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]`}>Share My Read</h1>
             </div>
-            <main className={"p-5 bg-white"}>
+            <main className={"p-5 bg-white flex flex-col gap-3"}>
               {children}
             </main>
             <footer className={"flex flex-row justify-center align-center p-2 bg-white border-t border-t-black"}>
