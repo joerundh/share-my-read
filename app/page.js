@@ -1,9 +1,9 @@
-import { auth, createClerkClient } from "@clerk/nextjs/server";
+import { createClerkClient, currentUser } from "@clerk/nextjs/server";
 import { client } from "./lib/sanity";
 import ReviewListItem from "./components/ui/ReviewListItem";
 
 export default async function Home() {
-  const { userId: clientId } = await auth();
+  const user = await currentUser();
 
   if (!clientId) {
     return (
@@ -13,6 +13,8 @@ export default async function Home() {
       </>
     )
   }
+
+  const clientId = user.id;
 
   // Fetch reviews
   const reviews = await client.fetch(`*[_type == "review"] | order(_createdAt desc){
