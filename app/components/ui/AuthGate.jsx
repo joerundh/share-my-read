@@ -14,7 +14,6 @@ export default function AuthGate({ children }) {
     if (!isSignedIn) {
         return (
             <>
-                <h2 className={"w-full text-lg font-bold text-center"}>You are not logged in</h2>
                 <p className={"w-full"}>Log in to see and read all reviews in full.</p>
             </>
         )

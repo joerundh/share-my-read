@@ -60,8 +60,8 @@ export default async function Home() {
 
   return (
     <>
+      <h2 className={"text-lg font-bold text-center"}>Latest reviews</h2>
       <AuthGate>
-        <h2 className={"text-lg font-bold text-center"}>Latest reviews</h2>
         <div className={"p-3 flex flex-col gap-3"}>
           {
             latest.map((review, index) => <ReviewListItem reviewObject={review} key={index} />)

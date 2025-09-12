@@ -4,9 +4,9 @@ export default function PaginationSettings({ perPageValue, perPageSetter, sortin
             <label className={"flex flex-row items-center gap-2"}>
                 <span>Results per page:</span>
                 <select value={perPageValue} onChange={e => perPageSetter(e.target.value)} className={"border-[1px] border-black rounded-xs bg-white"}>
-                    <option value={1}>1</option>
                     <option value={5}>5</option>
                     <option value={10}>10</option>
+                    <option value={15}>1</option>
                 </select>
             </label>
             <label className={"flex flex-row items-center gap-2"}>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SearchListItem from "./SearchListItem";
 
 export default function SearchList({ books }) {
@@ -7,29 +7,9 @@ export default function SearchList({ books }) {
 
     const pageCount = Math.ceil(books.length/perPage);
 
-    const firstPage = () => {
-        if (page > 0) {
-            setPage(0);
-        }
-    }
-
-    const prevPage = () => {
-        if (page > 0) {
-            setPage(page - 1);
-        }
-    }
-
-    const nextPage = () => {
-        if (page < pageCount - 1) {
-            setPage(page + 1);
-        }
-    }
-
-    const lastPage = () => {
-        if (page < pageCount - 1) {
-            setPage(pageCount - 1);
-        }
-    }
+    useEffect(() => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }, [ page ])
 
     return (
         <>
@@ -41,7 +21,6 @@ export default function SearchList({ books }) {
                         <option value={10}>10</option>
                         <option value={15}>15</option>
                         <option value={20}>20</option>
-                        <option value={books.length}>All</option>
                     </select>
                 </label>
             </div>
@@ -49,15 +28,25 @@ export default function SearchList({ books }) {
                 {
                     books.length ? 
                         books
-                            .filter((x, index) => index >= page*perPage && index < (page + 1)*perPage)
+                            .slice(page*perPage, (page + 1)*perPage)
                             .map((book, index) => <SearchListItem book={book} key={index}/>)
                     :
                         <p>No results found.</p>
                 }
             </div>
             <div className={"w-full flex flex-row justify-center items-center gap-3 bg-gray-200"}>
-                <button className={"p-2 hover:bg-gray-400 cursor-pointer"}>First</button>
-                <button className={"p-2 hover:bg-gray-400 cursor-pointer"}>Prev</button>
+                {
+                    page > 0 ?
+                        <>
+                            <button className={"p-2 hover:bg-gray-400 cursor-pointer"} title={"First page"} onClick={() => setPage(0)}>First</button>
+                            <button className={"p-2 hover:bg-gray-400 cursor-pointer"} title={"Previous page"} onClick={() => setPage(page - 1)}>Prev</button>
+                        </>
+                    :
+                        <>
+                            <span className={"p-2 cursor-default text-gray-400"}>First</span>
+                            <span className={"p-2 cursor-default text-gray-400"}>Prev</span>
+                        </>
+                }
                 {
 
                 }
@@ -65,8 +54,18 @@ export default function SearchList({ books }) {
                 {
 
                 }
-                <button className={"p-2 hover:bg-gray-400 cursor-pointer"}>Next</button>
-                <button className={"p-2 hover:bg-gray-400 cursor-pointer"}>Last</button>
+                {
+                    page < pageCount - 1 ?
+                        <>
+                            <button className={"p-2 hover:bg-gray-400 cursor-pointer"} title={"Next page"} onClick={() => setPage(page + 1)}>Next</button>
+                            <button className={"p-2 hover:bg-gray-400 cursor-pointer"} title={"Last page"} onClick={() => setPage(pageCount - 1)}>Last</button>
+                        </>
+                    :
+                        <>
+                            <span className={"p-2 cursor-default text-gray-400"}>Next</span>
+                            <span className={"p-2 cursor-default text-gray-400"}>Last</span>
+                        </>
+                }
             </div>
         </>
     )

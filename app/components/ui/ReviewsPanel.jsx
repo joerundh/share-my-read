@@ -132,10 +132,13 @@ export default function ReviewsPanel({ bookId, clientId, isAdmin, refetcher }) {
     }
 
     const reviewNumbers = () => {
+        if (!count) {
+            return <p className={"w-full"}>Showing no results</p>
+        }
         const x = count ? page*perPage + 1 : 0;
         const y = (page + 1)*perPage > count ? count : (page + 1)*perPage;
         return (
-            <p className={"w-full"}>Showing {x} - {y} out of {count} reviews</p>
+            <p className={"w-full"}>Showing { count === 1 ? "#1" : x === y ? `#${x}` : `#${x} - ${y}` } out of {count} review{count === 1 ? "" : "s"}</p>
         )
     }
 

@@ -61,7 +61,7 @@ export default function Page() {
 
     return (
         <>
-            <h2 className={"text-center text-lg font-bold"}>Search results</h2>
+            <h2 className={"text-center text-lg font-bold"}>Search results for "{searchParams.get("q")}"</h2>
             <SearchList books={data} />
         </>
     )
