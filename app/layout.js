@@ -46,12 +46,12 @@ export default async function RootLayout({ children }) {
             <main className={"p-5 bg-white"}>
               {
                 clientId ?
+                  children
+                :
                   <>
                     <h2 className={"text-lg font-bold"}>You are not logged in</h2>
                     <p>Log in to see and read all reviews in full.</p>
                   </>
-                : 
-                  children
               }
             </main>
             <footer className={"flex flex-row justify-center align-center p-2 bg-white border-t border-t-black"}>
