@@ -5,7 +5,7 @@ import ReviewListItem from "./components/ui/ReviewListItem";
 export default async function Home() {
   const user = await currentUser();
 
-  if (!clientId) {
+  if (!user) {
     return (
       <>
         <h2 className={"text-lg font-bold"}>You are not logged in</h2>
