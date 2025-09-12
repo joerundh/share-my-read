@@ -4,6 +4,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import LoginBar from "@/app/components/ui/LoginBar";
 import NavBar from "@/app/components/ui/NavBar";
 import QueryProvider from "./components/providers/QueryProvider";
+import { auth } from "@clerk/nextjs/server";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,7 +26,9 @@ export const metadata = {
   description: "Browse books, and leave reviews and ratings for others to read."
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const { userId: clientId } = await auth();
+
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
@@ -41,7 +44,15 @@ export default function RootLayout({ children }) {
               <h1 className={`w-[90%] mx-auto ${monteCarlo.className} text-white text-4xl drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]`}>Share my Read</h1>
             </div>
             <main className={"p-5 bg-white"}>
-              {children}
+              {
+                clientId ?
+                  <>
+                    <h2 className={"text-lg font-bold"}>You are not logged in</h2>
+                    <p>Log in to see and read all reviews in full.</p>
+                  </>
+                : 
+                  children
+              }
             </main>
             <footer className={"flex flex-row justify-center align-center p-2 bg-white border-t border-t-black"}>
               <p>2025 No rights reserved</p>

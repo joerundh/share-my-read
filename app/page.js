@@ -1,20 +1,9 @@
-import { createClerkClient, currentUser } from "@clerk/nextjs/server";
+import { createClerkClient, auth } from "@clerk/nextjs/server";
 import { client } from "./lib/sanity";
 import ReviewListItem from "./components/ui/ReviewListItem";
 
 export default async function Home() {
-  const user = await currentUser();
-
-  if (!user) {
-    return (
-      <>
-        <h2 className={"text-lg font-bold"}>You are not logged in</h2>
-        <p>Log in to see and read all reviews in full.</p>
-      </>
-    )
-  }
-
-  const clientId = user.id;
+  const { userId: clientId } = await auth();
 
   // Fetch reviews
   const reviews = await client.fetch(`*[_type == "review"] | order(_createdAt desc){
