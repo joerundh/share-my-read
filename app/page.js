@@ -6,7 +6,12 @@ export default async function Home() {
   const { userId: clientId } = await auth();
 
   if (!clientId) {
-    console.log("not logged in")
+    return (
+      <>
+        <h2 className={"text-lg font-bold"}>You are not logged in</h2>
+        <p>Log in to see and read all reviews in full.</p>
+      </>
+    )
   }
 
   // Fetch reviews
