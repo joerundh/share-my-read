@@ -7,12 +7,6 @@ about a given book
 */
 
 export async function GET(request) {
-    const { userId: clientId } = await auth();
-
-    if (!clientId) {
-        return Response.json({ message: "Access denied." }, { status: 401 });
-    }
-
     const req = request.nextUrl.searchParams.entries().reduce((acc, [key, value]) => { acc[key] = value; return acc; }, {});
 
     if (!req.bookId) {
