@@ -4,7 +4,6 @@ import { ClerkProvider } from "@clerk/nextjs";
 import LoginBar from "@/app/components/ui/LoginBar";
 import NavBar from "@/app/components/ui/NavBar";
 import QueryProvider from "./components/providers/QueryProvider";
-import AuthGate from "./components/ui/AuthGate";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
