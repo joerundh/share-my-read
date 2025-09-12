@@ -8,11 +8,11 @@ export default function LoginBar() {
         <div className={"flex flex-row justify-between items-center gap-5"}>
             <SignedIn>
                 <p>Logged in as <b>{user?.firstName || user?.username}</b></p>
-                <SignOutButton className={"cursor-pointer"} title={"Sign out"} />
+                <SignOutButton className={"cursor-pointer hover:underline"} title={"Sign out"} />
             </SignedIn>
             <SignedOut>
-                <SignInButton className={""} title={""}></SignInButton>
-                <SignUpButton className={""} title={""}></SignUpButton>
+                <SignInButton className={"cursor-pointer hover:underline"} title={"Sign in"}></SignInButton>
+                <SignUpButton className={"cursor-pointer hover:underline"} title={"Sign up"}></SignUpButton>
             </SignedOut>
         </div>
     )

@@ -29,7 +29,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <ClerkProvider>
+        <ClerkProvider afterSignOutUrl={"/"}>
           <QueryProvider>
             <header className={"bg-[rgba(0, 0, 0, 0.7)]"}>
               <nav className={"text-sm bg-white w-full flex flex-row justify-between align-stretch p-2"}>
