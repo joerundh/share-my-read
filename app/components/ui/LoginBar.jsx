@@ -11,7 +11,7 @@ export default function LoginBar() {
                 <SignOutButton className={"cursor-pointer hover:underline"} title={"Sign out"} />
             </SignedIn>
             <SignedOut>
-                <SignInButton className={"cursor-pointer hover:underline"} title={"Sign in"}></SignInButton>
+                <SignInButton className={"cursor-pointer hover:underline"} title={"Sign in"} forceRedirectUrl={"/"}></SignInButton>
                 <SignUpButton className={"cursor-pointer hover:underline"} title={"Sign up"}></SignUpButton>
             </SignedOut>
         </div>
