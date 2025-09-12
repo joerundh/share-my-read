@@ -31,7 +31,7 @@ export default function Page() {
             }
             return obj.results[0];
         },
-        enabled: !!params.bookId && isSignedIn
+        enabled: !!params.bookId
     });
 
     const { data: countValue, isLoading: countIsLoading, error: countError, refetch: recount } = useQuery({
