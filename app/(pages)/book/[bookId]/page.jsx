@@ -31,7 +31,7 @@ export default function Page() {
             }
             return obj.results[0];
         },
-        enabled: !!params.bookId
+        enabled: !!params.bookId && isSignedIn
     });
 
     const { data: countValue, isLoading: countIsLoading, error: countError, refetch: recount } = useQuery({
@@ -48,7 +48,7 @@ export default function Page() {
             const obj = await res.json();
             return obj.count;
         },
-        enabled: !!params.bookId
+        enabled: !!params.bookId && isLoaded && isSignedIn
     });
 
     const { data: ratingData, isLoading: ratingIsLoading, error: ratingError, refetch: refetchRating } = useQuery({
@@ -65,7 +65,7 @@ export default function Page() {
             const obj = await res.json();
             return obj.rating;
         },
-        enabled: !!params.bookId
+        enabled: !!params.bookId && isLoaded && isSignedIn
     });
 
     if (!params.bookId) {
