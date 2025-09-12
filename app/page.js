@@ -1,6 +1,7 @@
 import { createClerkClient, auth } from "@clerk/nextjs/server";
 import { client } from "./lib/sanity";
 import ReviewListItem from "./components/ui/ReviewListItem";
+import AuthGate from "./components/ui/AuthGate";
 
 export default async function Home() {
   const { userId: clientId } = await auth();
@@ -59,12 +60,14 @@ export default async function Home() {
 
   return (
     <>
-      <h2 className={"text-lg font-bold text-center"}>Latest reviews</h2>
-      <div className={"p-3 flex flex-col gap-3"}>
-        {
-          latest.map((review, index) => <ReviewListItem reviewObject={review} key={index} />)
-        }
-      </div>
+      <AuthGate>
+        <h2 className={"text-lg font-bold text-center"}>Latest reviews</h2>
+        <div className={"p-3 flex flex-col gap-3"}>
+          {
+            latest.map((review, index) => <ReviewListItem reviewObject={review} key={index} />)
+          }
+        </div>
+      </AuthGate>
     </>
   );
 }

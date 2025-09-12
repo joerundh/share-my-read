@@ -4,7 +4,6 @@ import { ClerkProvider } from "@clerk/nextjs";
 import LoginBar from "@/app/components/ui/LoginBar";
 import NavBar from "@/app/components/ui/NavBar";
 import QueryProvider from "./components/providers/QueryProvider";
-import { auth } from "@clerk/nextjs/server";
 import AuthGate from "./components/ui/AuthGate";
 
 const geistSans = Geist({
@@ -43,9 +42,7 @@ export default async function RootLayout({ children }) {
               <h1 className={`w-[90%] mx-auto ${monteCarlo.className} text-white text-4xl drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]`}>Share my Read</h1>
             </div>
             <main className={"p-5 bg-white"}>
-              <AuthGate>
-                {children}
-              </AuthGate>
+              {children}
             </main>
             <footer className={"flex flex-row justify-center align-center p-2 bg-white border-t border-t-black"}>
               <p>2025 No rights reserved</p>
