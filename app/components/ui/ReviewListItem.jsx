@@ -20,7 +20,7 @@ export default function ReviewListItem({ reviewObject }) {
                                 const searchParams = new URLSearchParams([
                                     [ "q", name ]
                                 ])
-                                return <Link href={`/search/${searchParams.toString()}`} className={"font-bold hover:underline"} key={index}>{name}</Link>;
+                                return <Link href={`/search?${searchParams.toString()}`} className={"font-bold hover:underline"} key={index}>{name}</Link>;
                             })
                         }
                     </div>
