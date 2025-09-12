@@ -1,5 +1,4 @@
 import { client } from "@/app/lib/sanity";
-import { auth } from "@clerk/nextjs/server";
 
 /*
 This route returns the number of reviews that have been written 

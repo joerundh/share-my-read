@@ -1,5 +1,4 @@
 import { client } from "@/app/lib/sanity";
-import { auth } from "@clerk/nextjs/server";
 
 export async function GET(request) {
     const params = await request.nextUrl.searchParams.entries().reduce((acc, [key, value]) => { acc[key] = value; return acc; }, {});
